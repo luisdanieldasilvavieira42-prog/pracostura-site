@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ======================================
+       META TAGS — SEO BÁSICO
+  ======================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pra Costura — A maior loja de tecidos e aviamentos de Linhares-ES. Tecidos, malhas, tricoline, jeans, linhas, zíperes, botões e muito mais.">
+  <meta name="keywords" content="tecidos, aviamentos, costura, linhares, espírito santo, malha, tricoline, jeans, linhas, zíperes, botões">
+  <meta name="author" content="Pra Costura">
+  <meta property="og:title" content="Pra Costura — Tecidos & Aviamentos em Linhares-ES">
+  <meta property="og:description" content="Variedade, qualidade e atendimento especializado. Venha nos visitar em Linhares-ES.">
+  <meta property="og:type" content="website">
+  <title>Pra Costura — Tecidos & Aviamentos | Linhares-ES</title>
+
+  <!-- ======================================
+       FONTES DO GOOGLE
+  ======================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       RESET & VARIÁVEIS CSS
+    =========================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --azul-profundo:   #0d1b2a;
+      --azul-medio:      #1b2d42;
+      --azul-suave:      #2e4661;
+      --dourado:         #c9a84c;
+      --dourado-claro:   #e2c47a;
+      --dourado-escuro:  #9e7a2e;
+      --branco:          #ffffff;
+      --off-white:       #f8f5ef;
+      --cinza-claro:     #e8e4dc;
+      --cinza-texto:     #6b6b6b;
+      --sombra-card:     0 8px 40px rgba(13,27,42,.13);
+      --sombra-hover:    0 16px 56px rgba(13,27,42,.22);
+      --radius:          4px;
+      --radius-lg:       10px;
+      --transicao:       all .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--off-white);
+      color: var(--azul-profundo);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    /* ==========================================
+       UTILITÁRIOS
+    =========================================== */
+    .container {
+      width: 92%;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: 'Jost', sans-serif;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--dourado);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--azul-profundo);
+    }
+
+    .section-title span { color: var(--dourado); font-style: italic; }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--cinza-texto);
+      max-width: 540px;
+      margin-top: .75rem;
+    }
+
+    /* Divisor dourado decorativo */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--dourado), transparent);
+    }
+    .divider-icon {
+      width: 28px;
+      height: 28px;
+      opacity: .7;
+    }
+
+    /* ==========================================
+       BOTÕES
+    =========================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .85rem 2.1rem;
+      border-radius: var(--radius);
+      font-family: 'Jost', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transicao);
+      white-space: nowrap;
+    }
+
+    .btn-dourado {
+      background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-escuro) 100%);
+      color: var(--branco);
+      border-color: var(--dourado);
+      box-shadow: 0 4px 18px rgba(201,168,76,.35);
+    }
+    .btn-dourado:hover {
+      background: linear-gradient(135deg, var(--dourado-claro) 0%, var(--dourado) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--branco);
+      border-color: rgba(255,255,255,.55);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.1);
+      border-color: var(--branco);
+      transform: translateY(-2px);
+    }
+
+    .btn-wpp {
+      background: #25d366;
+      color: var(--branco);
+      border-color: #25d366;
+      padding: .65rem 1.5rem;
+      font-size: .82rem;
+      box-shadow: 0 4px 14px rgba(37,211,102,.3);
+    }
+    .btn-wpp:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(37,211,102,.45);
+    }
+
+    /* ==========================================
+       HEADER / NAVEGAÇÃO
+    =========================================== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13,27,42,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,.18);
+      transition: var(--transicao);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.1rem 0;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-escuro) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-icon svg { width: 24px; height: 24px; fill: var(--branco); }
+    .logo-texto { line-height: 1; }
+    .logo-nome {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--branco);
+      letter-spacing: .02em;
+    }
+    .logo-nome span { color: var(--dourado); }
+    .logo-tagline {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      margin-top: .1rem;
+    }
+
+    /* Nav */
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    nav ul li a {
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      position: relative;
+      padding-bottom: 2px;
+      transition: var(--transicao);
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--dourado);
+      transition: width .3s ease;
+    }
+    nav ul li a:hover {
+      color: var(--dourado);
+    }
+    nav ul li a:hover::after { width: 100%; }
+
+    /* Hambúrguer (mobile) — puro CSS */
+    .menu-toggle { display: none; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--branco);
+      border-radius: 2px;
+      transition: var(--transicao);
+    }
+
+    /* ==========================================
+       HERO SECTION
+    =========================================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&auto=format&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        rgba(13,27,42,.92) 0%,
+        rgba(13,27,42,.75) 50%,
+        rgba(13,27,42,.4) 100%
+      );
+    }
+
+    /* Padrão decorativo */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(201,168,76,.03) 40px,
+        rgba(201,168,76,.03) 41px
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .4rem 1.1rem;
+      border: 1px solid rgba(201,168,76,.4);
+      border-radius: 100px;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--dourado-claro);
+      margin-bottom: 1.5rem;
+      animation: fadeDown .8s ease both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--dourado);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.07;
+      color: var(--branco);
+      animation: fadeDown .8s .15s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--dourado);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.8);
+      margin: 1.5rem 0 2.5rem;
+      max-width: 520px;
+      animation: fadeDown .8s .3s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      animation: fadeDown .8s .45s ease both;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.4);
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.4), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: .4; transform: scaleY(1); }
+      50%      { opacity: 1;  transform: scaleY(1.2); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================
+       STRIP NUMERAIS — DESTAQUES RÁPIDOS
+    =========================================== */
+    #numeros {
+      background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-medio) 100%);
+      border-top: 1px solid rgba(201,168,76,.15);
+      border-bottom: 1px solid rgba(201,168,76,.15);
+    }
+
+    .numeros-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .numero-item {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(201,168,76,.12);
+      transition: var(--transicao);
+    }
+    .numero-item:last-child { border-right: none; }
+    .numero-item:hover { background: rgba(201,168,76,.06); }
+
+    .numero-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--dourado);
+      line-height: 1;
+    }
+    .numero-desc {
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-top: .4rem;
+    }
+
+    /* ==========================================
+       SEÇÃO CATEGORIAS
+    =========================================== */
+    #categorias {
+      padding: 7rem 0;
+      background: var(--off-white);
+    }
+
+    .categorias-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card-cat {
+      background: var(--branco);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--sombra-card);
+      transition: var(--transicao);
+      position: relative;
+      cursor: default;
+    }
+    .card-cat:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--sombra-hover);
+    }
+
+    .card-img {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .card-cat:hover .card-img img { transform: scale(1.08); }
+
+    /* Fita dourada no topo do card */
+    .card-ribbon {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-escuro) 100%);
+      color: var(--branco);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: 100px;
+      z-index: 1;
+    }
+
+    .card-body {
+      padding: 1.4rem 1.5rem 1.7rem;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--azul-profundo);
+      margin-bottom: .4rem;
+    }
+    .card-desc {
+      font-size: .88rem;
+      color: var(--cinza-texto);
+      line-height: 1.6;
+    }
+
+    .card-line {
+      width: 36px; height: 2px;
+      background: var(--dourado);
+      margin: .9rem 0;
+      transition: width .35s ease;
+    }
+    .card-cat:hover .card-line { width: 60px; }
+
+    /* ==========================================
+       DIFERENCIAIS
+    =========================================== */
+    #diferenciais {
+      padding: 7rem 0;
+      background: linear-gradient(160deg, var(--azul-profundo) 0%, var(--azul-medio) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Textura sutil no fundo */
+    #diferenciais::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .dif-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .dif-visual {
+      position: relative;
+    }
+    .dif-img-main {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(0,0,0,.4);
+    }
+    .dif-img-accent {
+      position: absolute;
+      bottom: -28px; right: -28px;
+      width: 200px; height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 5px solid var(--azul-profundo);
+      box-shadow: 0 12px 32px rgba(0,0,0,.35);
+    }
+
+    .dif-content .section-title { color: var(--branco); }
+    .dif-content .section-sub   { color: rgba(255,255,255,.65); }
+
+    .dif-lista {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .dif-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .dif-icon {
+      width: 52px; height: 52px;
+      flex-shrink: 0;
+      background: rgba(201,168,76,.12);
+      border: 1px solid rgba(201,168,76,.25);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: var(--transicao);
+    }
+    .dif-item:hover .dif-icon {
+      background: rgba(201,168,76,.2);
+      transform: scale(1.08);
+    }
+
+    .dif-texto h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--branco);
+      margin-bottom: .25rem;
+    }
+    .dif-texto p {
+      font-size: .9rem;
+      color: rgba(255,255,255,.6);
+      line-height: 1.6;
+    }
+
+    /* ==========================================
+       GALERIA
+    =========================================== */
+    #galeria {
+      padding: 7rem 0;
+      background: var(--azul-profundo);
+    }
+
+    #galeria .section-title { color: var(--branco); }
+
+    .galeria-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: .8rem;
+    }
+
+    .gal-item {
+      overflow: hidden;
+      border-radius: var(--radius);
+      position: relative;
+    }
+    .gal-item:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+    .gal-item:nth-child(2) { grid-column: span 4; }
+    .gal-item:nth-child(3) { grid-column: span 3; }
+    .gal-item:nth-child(4) { grid-column: span 3; }
+    .gal-item:nth-child(5) { grid-column: span 4; }
+
+    .gal-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+      filter: brightness(.88) saturate(.9);
+    }
+    .gal-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(1) saturate(1);
+    }
+
+    /* Overlay hover na galeria */
+    .gal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,27,42,.65), transparent);
+      opacity: 0;
+      transition: var(--transicao);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-overlay span {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--dourado-claro);
+    }
+
+    /* ==========================================
+       SOBRE NÓS
+    =========================================== */
+    #sobre {
+      padding: 7rem 0;
+      background: var(--off-white);
+    }
+
+    .sobre-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .sobre-img-wrap {
+      position: relative;
+    }
+    .sobre-img-bg {
+      position: absolute;
+      top: -20px; left: -20px;
+      right: 20px; bottom: 20px;
+      background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-escuro) 100%);
+      border-radius: var(--radius-lg);
+      opacity: .12;
+    }
+    .sobre-img {
+      position: relative;
+      width: 100%; height: 500px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--sombra-hover);
+    }
+
+    .sobre-badge-float {
+      position: absolute;
+      bottom: -20px; left: 30px;
+      background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-escuro) 100%);
+      color: var(--branco);
+      padding: 1.2rem 1.8rem;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 32px rgba(201,168,76,.4);
+      text-align: center;
+    }
+    .sobre-badge-float strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .sobre-badge-float span {
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+
+    .sobre-content p {
+      font-size: 1rem;
+      color: var(--cinza-texto);
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .pilares {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .pilar {
+      background: var(--branco);
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      transition: var(--transicao);
+    }
+    .pilar:hover {
+      border-color: var(--dourado);
+      box-shadow: 0 4px 20px rgba(201,168,76,.15);
+    }
+    .pilar-icon { font-size: 1.6rem; margin-bottom: .5rem; }
+    .pilar h5 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--azul-profundo);
+      margin-bottom: .25rem;
+    }
+    .pilar p {
+      font-size: .82rem;
+      color: var(--cinza-texto);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ==========================================
+       CONTATO
+    =========================================== */
+    #contato {
+      padding: 7rem 0;
+      background: linear-gradient(160deg, var(--azul-profundo) 0%, var(--azul-suave) 100%);
+      position: relative;
+    }
+
+    .contato-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contato-content .section-title { color: var(--branco); }
+    .contato-content .section-sub   { color: rgba(255,255,255,.65); }
+
+    .contato-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .contato-card {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      transition: var(--transicao);
+    }
+    .contato-card:hover {
+      background: rgba(201,168,76,.1);
+      border-color: rgba(201,168,76,.3);
+    }
+
+    .contato-card-icon {
+      font-size: 1.5rem;
+      min-width: 36px;
+      text-align: center;
+    }
+    .contato-card-info h4 {
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--dourado);
+      margin-bottom: .3rem;
+      font-weight: 600;
+    }
+    .contato-card-info p,
+    .contato-card-info a {
+      font-size: .95rem;
+      color: rgba(255,255,255,.8);
+      line-height: 1.5;
+    }
+    .contato-card-info a:hover { color: var(--dourado-claro); }
+
+    /* Mapa placeholder */
+    .mapa-box {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(0,0,0,.35);
+      border: 1px solid rgba(201,168,76,.2);
+    }
+    .mapa-img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+    .mapa-footer {
+      background: rgba(13,27,42,.9);
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .mapa-footer p {
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+    }
+
+    /* ==========================================
+       FOOTER
+    =========================================== */
+    #footer {
+      background: #07101a;
+      padding: 3.5rem 0 1.5rem;
+      border-top: 1px solid rgba(201,168,76,.15);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand .logo-nome { font-size: 1.3rem; }
+    .footer-brand p {
+      font-size: .88rem;
+      color: rgba(255,255,255,.45);
+      margin-top: .9rem;
+      max-width: 300px;
+      line-height: 1.7;
+    }
+
+    .social-links {
+      display: flex;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: rgba(255,255,255,.55);
+      transition: var(--transicao);
+    }
+    .social-link:hover {
+      border-color: var(--dourado);
+      color: var(--dourado);
+      background: rgba(201,168,76,.08);
+    }
+
+    .footer-col h5 {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--dourado);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul li {
+      margin-bottom: .6rem;
+    }
+    .footer-col ul li a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.5);
+      transition: var(--transicao);
+    }
+    .footer-col ul li a:hover {
+      color: var(--dourado-claro);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      font-size: .8rem;
+      color: rgba(255,255,255,.3);
+    }
+    .footer-bottom a { color: var(--dourado); }
+
+    /* ==========================================
+       RESPONSIVIDADE
+    =========================================== */
+    @media (max-width: 1024px) {
+      .cards-grid           { grid-template-columns: repeat(2, 1fr); }
+      .numeros-grid         { grid-template-columns: repeat(2, 1fr); }
+      .numero-item          { border-bottom: 1px solid rgba(201,168,76,.12); }
+      .dif-layout,
+      .sobre-layout,
+      .contato-layout       { grid-template-columns: 1fr; gap: 3rem; }
+      .dif-img-accent       { display: none; }
+      .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gal-item { grid-column: span 1 !important; grid-row: span 1 !important; height: 220px; }
+      .footer-main          { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger            { display: flex; }
+      nav,
+      .btn-wpp.header-wpp   { display: none; }
+
+      /* Menu mobile via checkbox hack */
+      .menu-toggle:checked ~ .header-inner nav {
+        display: flex;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(13,27,42,.97);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+      }
+      .menu-toggle:checked ~ .header-inner nav ul {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .menu-toggle:checked ~ .header-inner nav ul li a {
+        font-size: 1.3rem;
+      }
+
+      .hero-title           { font-size: 2.5rem; }
+      .cards-grid           { grid-template-columns: 1fr; }
+      .sobre-img            { height: 300px; }
+      .sobre-badge-float    { display: none; }
+      .pilares              { grid-template-columns: 1fr; }
+      .footer-main          { grid-template-columns: 1fr; }
+      .footer-bottom        { flex-direction: column; text-align: center; }
+      .dif-img-main         { height: 300px; }
+      .mapa-img             { height: 260px; }
+    }
+
+    @media (max-width: 480px) {
+      .numeros-grid         { grid-template-columns: 1fr 1fr; }
+      .hero-actions         { flex-direction: column; }
+      .btn                  { width: 100%; justify-content: center; }
+      .contato-layout       { gap: 2rem; }
+      .galeria-grid         { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================= -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+  <header id="header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="#hero" class="logo" aria-label="Pra Costura — início">
+          <div class="logo-icon">
+            <!-- Ícone de carretel (SVG inline) -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+          </div>
+          <div class="logo-texto">
+            <div class="logo-nome">Pra <span>Costura</span></div>
+            <div class="logo-tagline">Tecidos &amp; Aviamentos · Linhares-ES</div>
+          </div>
+        </a>
+
+        <!-- Navegação principal -->
+        <nav role="navigation" aria-label="Menu principal">
+          <ul>
+            <li><a href="#categorias">Produtos</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+
+        <!-- Botão WhatsApp -->
+        <a
+          href="https://wa.me/5527999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-wpp header-wpp"
+          aria-label="Fale conosco pelo WhatsApp"
+        >
+          <!-- Ícone WhatsApp SVG -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          Fale no WhatsApp
+        </a>
+
+        <!-- Hambúrguer (mobile) -->
+        <label for="menu-toggle" class="hamburger" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </label>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================= -->
+  <main>
+  <section id="hero" aria-labelledby="hero-title">
+
+    <!-- Fundo -->
+    <div class="hero-bg" role="img" aria-label="Tecidos coloridos dispostos elegantemente"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-badge" aria-hidden="true">
+          ✦ Linhares — Espírito Santo
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          Tudo o que<br />
+          sua costura<br />
+          <em>precisa.</em>
+        </h1>
+
+        <p class="hero-desc">
+          Os melhores tecidos, malhas, aviamentos e acessórios reunidos em um só lugar.
+          Qualidade, variedade e atendimento especializado para costureiras e confecções.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            href="https://wa.me/5527999999999"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-dourado"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            Fale Conosco
+          </a>
+          <a href="#categorias" class="btn btn-outline">
+            Ver Produtos
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Indicador de rolagem -->
+    <div class="scroll-hint" aria-hidden="true">
+      <span>Role</span>
+      <div class="scroll-line"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       NÚMEROS / DESTAQUES RÁPIDOS
+  ============================================================= -->
+  <section id="numeros" aria-label="Nossos números">
+    <div class="container">
+      <div class="numeros-grid">
+        <div class="numero-item">
+          <div class="numero-val">+500</div>
+          <div class="numero-desc">Tipos de Tecidos</div>
+        </div>
+        <div class="numero-item">
+          <div class="numero-val">+15</div>
+          <div class="numero-desc">Anos no Mercado</div>
+        </div>
+        <div class="numero-item">
+          <div class="numero-val">+2K</div>
+          <div class="numero-desc">Clientes Satisfeitas</div>
+        </div>
+        <div class="numero-item">
+          <div class="numero-val">5★</div>
+          <div class="numero-desc">Avaliação Média</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CATEGORIAS DE PRODUTOS
+  ============================================================= -->
+  <section id="categorias" aria-labelledby="cat-title">
+    <div class="container">
+
+      <div class="categorias-header">
+        <div>
+          <span class="section-label">Nossa Seleção</span>
+          <h2 class="section-title" id="cat-title">
+            Categorias de <span>Produtos</span>
+          </h2>
+          <p class="section-sub">
+            Do tecido ao acabamento, temos tudo para dar vida às suas criações com qualidade e estilo.
+          </p>
+        </div>
+        <a href="#contato" class="btn btn-dourado">Ver Tudo</a>
+      </div>
+
+      <!-- Grade de cards -->
+      <div class="cards-grid">
+
+        <!-- Card 1 — Tecidos -->
+        <article class="card-cat">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&auto=format&fit=crop&q=80"
+              alt="Rolos de tecido coloridos"
+              loading="lazy"
+            />
+            <span class="card-ribbon">Destaque</span>
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <h3 class="card-title">Tecidos</h3>
+            <p class="card-desc">Ampla variedade de tecidos para todos os tipos de confecção, do casual ao social.</p>
+          </div>
+        </article>
+
+        <!-- Card 2 — Malhas -->
+        <article class="card-cat">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?w=600&auto=format&fit=crop&q=80"
+              alt="Tecido malha colorido"
+              loading="lazy"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <h3 class="card-title">Malhas</h3>
+            <p class="card-desc">Malhas elásticas, frias e piquet para roupas confortáveis e modernas.</p>
+          </div>
+        </article>
+
+        <!-- Card 3 — Tricoline -->
+        <article class="card-cat">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1504474298956-4630f7aa9c93?w=600&auto=format&fit=crop&q=80"
+              alt="Tecido tricoline estampado"
+              loading="lazy"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <h3 class="card-title">Tricoline</h3>
+            <p class="card-desc">Estampas exclusivas e lisas para camisas, patchwork e artesanato em geral.</p>
+          </div>
+        </article>
+
+        <!-- Card 4 — Jeans -->
+        <article class="card-cat">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600&auto=format&fit=crop&q=80"
+              alt="Tecido jeans azul"
+              loading="lazy"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <h3 class="card-title">Jeans</h3>
+            <p class="card-desc">Jeans clássico, colorido e elastano para peças com caimento perfeito.</p>
+          </div>
+        </article>
+
+        <!-- Card 5 — Linhas -->
+        <article class="card-cat">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1533035353720-f1c6a75cd8ab?w=600&auto=format&fit=crop&q=80"
+              alt="Carretéis de linha coloridos"
+              loading="lazy"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <h3 class="card-title">Linhas</h3>
+            <p class="card-desc">Linhas de costura, bordado e crochê nas mais variadas cores e espessuras.</p>
+          </div>
+        </article>
+
+        <!-- Card 6 — Zíperes -->
+        <article class="card-cat">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&auto=format&fit=crop&q=80"
+              alt="Zíperes coloridos"
+              loading="lazy"
+            />
+            <span class="card-ribbon">Variedade</span>
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <h3 class="card-title">Zíperes</h3>
+            <p class="card-desc">Zíperes metálicos, de nylon, invisíveis e de injeção para todo uso.</p>
+          </div>
+        </article>
+
+        <!-- Card 7 — Botões -->
+        <article class="card-cat">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&auto=format&fit=crop&q=80"
+              alt="Botões variados coloridos"
+              loading="lazy"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <h3 class="card-title">Botões</h3>
+            <p class="card-desc">Botões de pressão, jeans, forrados, resina e muito mais para o acabamento ideal.</p>
+          </div>
+        </article>
+
+        <!-- Card 8 — Agulhas -->
+        <article class="card-cat">
+          <div class="card-img">
+            <img
+              src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=600&auto=format&fit=crop&q=80"
+              alt="Agulhas de costura"
+              loading="lazy"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-line"></div>
+            <h3 class="card-title">Agulhas</h3>
+            <p class="card-desc">Agulhas para máquina, overlock e costura manual das melhores marcas do mercado.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       DIFERENCIAIS
+  ============================================================= -->
+  <section id="diferenciais" aria-labelledby="dif-title">
+    <div class="container">
+      <div class="dif-layout">
+
+        <!-- Imagem decorativa -->
+        <div class="dif-visual">
+          <img
+            class="dif-img-main"
+            src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&auto=format&fit=crop&q=80"
+            alt="Interior de loja de tecidos com rolos expostos"
+            loading="lazy"
+          />
+          <img
+            class="dif-img-accent"
+            src="https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?w=400&auto=format&fit=crop&q=80"
+            alt="Detalhe de aviamentos"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Texto e lista -->
+        <div class="dif-content">
+          <span class="section-label">Por que nos escolher</span>
+          <h2 class="section-title" id="dif-title">
+            Nossos <span>Diferenciais</span>
+          </h2>
+          <p class="section-sub" style="color:rgba(255,255,255,.6)">
+            Mais do que uma loja, somos parceiras da sua criatividade.
+          </p>
+
+          <div class="dif-lista">
+
+            <div class="dif-item">
+              <div class="dif-icon" aria-hidden="true">🎯</div>
+              <div class="dif-texto">
+                <h4>Atendimento Especializado</h4>
+                <p>Nossa equipe está sempre pronta para indicar o melhor tecido e aviamento para cada projeto, do básico ao mais elaborado.</p>
+              </div>
+            </div>
+
+            <div class="dif-item">
+              <div class="dif-icon" aria-hidden="true">🏆</div>
+              <div class="dif-texto">
+                <h4>Grande Variedade de Produtos</h4>
+                <p>Mais de 500 tipos de tecidos e centenas de aviamentos em estoque, garantindo que você encontre tudo o que precisa.</p>
+              </div>
+            </div>
+
+            <div class="dif-item">
+              <div class="dif-icon" aria-hidden="true">✅</div>
+              <div class="dif-texto">
+                <h4>Qualidade Garantida</h4>
+                <p>Trabalhamos apenas com fornecedores de confiança para oferecer produtos de alta qualidade com os melhores preços.</p>
+              </div>
+            </div>
+
+            <div class="dif-item">
+              <div class="dif-icon" aria-hidden="true">📍</div>
+              <div class="dif-texto">
+                <h4>No Coração de Linhares</h4>
+                <p>Localização central em Linhares-ES, fácil acesso para toda a região norte do Espírito Santo.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       GALERIA
+  ============================================================= -->
+  <section id="galeria" aria-labelledby="gal-title">
+    <div class="container">
+
+      <div class="galeria-header">
+        <span class="section-label" style="color:var(--dourado)">Nossa Loja</span>
+        <h2 class="section-title" id="gal-title" style="color:var(--branco)">
+          Galeria de <span>Produtos</span>
+        </h2>
+        <p class="section-sub" style="color:rgba(255,255,255,.55);margin:0 auto;text-align:center;">
+          Um pequeno vislumbre do que você encontra na Pra Costura.
+        </p>
+      </div>
+
+      <div class="galeria-grid" role="list" aria-label="Galeria de imagens da loja">
+
+        <figure class="gal-item" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&auto=format&fit=crop&q=80"
+            alt="Variedade de tecidos coloridos em rolos"
+            loading="lazy"
+          />
+          <div class="gal-overlay"><span>Tecidos</span></div>
+        </figure>
+
+        <figure class="gal-item" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1533035353720-f1c6a75cd8ab?w=700&auto=format&fit=crop&q=80"
+            alt="Carretéis de linha coloridos"
+            loading="lazy"
+          />
+          <div class="gal-overlay"><span>Linhas</span></div>
+        </figure>
+
+        <figure class="gal-item" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?w=600&auto=format&fit=crop&q=80"
+            alt="Tecido malha elástico"
+            loading="lazy"
+          />
+          <div class="gal-overlay"><span>Malhas</span></div>
+        </figure>
+
+        <figure class="gal-item" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&auto=format&fit=crop&q=80"
+            alt="Zíperes variados"
+            loading="lazy"
+          />
+          <div class="gal-overlay"><span>Zíperes</span></div>
+        </figure>
+
+        <figure class="gal-item" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=700&auto=format&fit=crop&q=80"
+            alt="Botões decorativos variados"
+            loading="lazy"
+          />
+          <div class="gal-overlay"><span>Botões</span></div>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SOBRE NÓS
+  ============================================================= -->
+  <section id="sobre" aria-labelledby="sobre-title">
+    <div class="container">
+      <div class="sobre-layout">
+
+        <!-- Imagem -->
+        <div class="sobre-img-wrap">
+          <div class="sobre-img-bg" aria-hidden="true"></div>
+          <img
+            class="sobre-img"
+            src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&auto=format&fit=crop&q=80"
+            alt="Interior da loja Pra Costura"
+            loading="lazy"
+          />
+          <div class="sobre-badge-float" aria-label="Mais de 15 anos de experiência">
+            <strong>+15</strong>
+            <span>Anos de<br />Experiência</span>
+          </div>
+        </div>
+
+        <!-- Texto -->
+        <div class="sobre-content">
+          <span class="section-label">Nossa História</span>
+          <h2 class="section-title" id="sobre-title">
+            Sobre a <span>Pra Costura</span>
+          </h2>
+
+          <div class="divider" aria-hidden="true">
+            <svg class="divider-icon" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>
+
+          <p>
+            A <strong>Pra Costura</strong> nasceu do amor pela arte da costura. Fundada há mais de 15 anos em Linhares-ES, começamos como uma pequena loja familiar e crescemos para nos tornar referência em tecidos e aviamentos em toda a região norte do Espírito Santo.
+          </p>
+          <p>
+            Ao longo da nossa trajetória, construímos relações duradouras com costureiras, modistas, confecções e artesãs que encontram em nós não apenas produtos, mas orientação especializada e inspiração para criar.
+          </p>
+          <p>
+            Nossa missão é simples: <em>facilitar a criatividade</em> de cada cliente, oferecendo os melhores materiais com atendimento humanizado e preços justos.
+          </p>
+
+          <div class="pilares" role="list" aria-label="Nossos pilares">
+            <div class="pilar" role="listitem">
+              <div class="pilar-icon" aria-hidden="true">🧵</div>
+              <h5>Missão</h5>
+              <p>Oferecer produtos de qualidade com atendimento especializado.</p>
+            </div>
+            <div class="pilar" role="listitem">
+              <div class="pilar-icon" aria-hidden="true">👁️</div>
+              <h5>Visão</h5>
+              <p>Ser a principal referência em tecidos no norte do ES.</p>
+            </div>
+            <div class="pilar" role="listitem">
+              <div class="pilar-icon" aria-hidden="true">💛</div>
+              <h5>Valores</h5>
+              <p>Compromisso, qualidade, respeito e amor ao que fazemos.</p>
+            </div>
+            <div class="pilar" role="listitem">
+              <div class="pilar-icon" aria-hidden="true">🤝</div>
+              <h5>Compromisso</h5>
+              <p>Clientes satisfeitas e retornando é nossa maior recompensa.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTATO
+  ============================================================= -->
+  <section id="contato" aria-labelledby="contato-title">
+    <div class="container">
+      <div class="contato-layout">
+
+        <!-- Informações -->
+        <div class="contato-content">
+          <span class="section-label">Venha nos Visitar</span>
+          <h2 class="section-title" id="contato-title">
+            Como nos <span>Encontrar</span>
+          </h2>
+          <p class="section-sub">
+            Estamos de portas abertas para te atender. Venha conferir nossa loja ou entre em contato pelos nossos canais.
+          </p>
+
+          <div class="contato-cards">
+
+            <div class="contato-card">
+              <div class="contato-card-icon" aria-hidden="true">📍</div>
+              <div class="contato-card-info">
+                <h4>Endereço</h4>
+                <p>Rua Exemplo, 123 — Centro<br />Linhares — ES, CEP 29.900-000</p>
+              </div>
+            </div>
+
+            <div class="contato-card">
+              <div class="contato-card-icon" aria-hidden="true">📞</div>
+              <div class="contato-card-info">
+                <h4>Telefone</h4>
+                <a href="tel:+552799999999">(27) 9999-9999</a>
+              </div>
+            </div>
+
+            <div class="contato-card">
+              <div class="contato-card-icon" aria-hidden="true">💬</div>
+              <div class="contato-card-info">
+                <h4>WhatsApp</h4>
+                <a
+                  href="https://wa.me/5527999999999"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >(27) 9 9999-9999</a>
+              </div>
+            </div>
+
+            <div class="contato-card">
+              <div class="contato-card-icon" aria-hidden="true">🕐</div>
+              <div class="contato-card-info">
+                <h4>Horário de Funcionamento</h4>
+                <p>
+                  Seg – Sex: 08h às 18h<br />
+                  Sábado: 08h às 13h<br />
+                  Domingo: Fechado
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="margin-top:2rem;">
+            <a
+              href="https://wa.me/5527999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20produtos."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-dourado"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Mapa / Imagem da região -->
+        <div>
+          <div class="mapa-box">
+            <img
+              class="mapa-img"
+              src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&auto=format&fit=crop&q=80"
+              alt="Vista aérea de cidade — representação de Linhares-ES"
+              loading="lazy"
+            />
+            <div class="mapa-footer">
+              <p>📍 Linhares, Espírito Santo — ES</p>
+              <a
+                href="https://maps.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-dourado"
+                style="padding:.6rem 1.3rem;font-size:.78rem;"
+              >
+                Ver no Maps
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================= -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer-main">
+
+        <!-- Marca -->
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:.5rem;">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+              </svg>
+            </div>
+            <div class="logo-texto">
+              <div class="logo-nome">Pra <span>Costura</span></div>
+              <div class="logo-tagline">Tecidos &amp; Aviamentos</div>
+            </div>
+          </div>
+          <p>
+            Sua loja completa de tecidos e aviamentos em Linhares-ES. Qualidade, variedade e atendimento especializado para transformar suas criações em realidade.
+          </p>
+          <!-- Redes sociais -->
+          <div class="social-links" aria-label="Redes sociais">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Instagram da Pra Costura"
+            >
+              <!-- Ícone Instagram SVG -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="Facebook da Pra Costura"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/5527999999999"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="WhatsApp da Pra Costura"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links rápidos -->
+        <div class="footer-col">
+          <h5>Links Rápidos</h5>
+          <ul>
+            <li><a href="#categorias">Produtos</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <!-- Categorias -->
+        <div class="footer-col">
+          <h5>Categorias</h5>
+          <ul>
+            <li><a href="#categorias">Tecidos</a></li>
+            <li><a href="#categorias">Malhas</a></li>
+            <li><a href="#categorias">Tricoline</a></li>
+            <li><a href="#categorias">Jeans</a></li>
+            <li><a href="#categorias">Aviamentos</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Rodapé inferior -->
+      <div class="footer-bottom">
+        <p>© 2024 Pra Costura. Todos os direitos reservados.</p>
+        <p>Desenvolvido com ❤️ para <a href="#hero">Pra Costura — Linhares-ES</a></p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
